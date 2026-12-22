@@ -121,6 +121,7 @@
 </header>
 
 <script>
+	const header = document.querySelector('header');
 	const toggle = document.getElementById('menu-toggle');
 	const menu = document.getElementById('mobile-menu');
 	const iconOpen = document.getElementById('menu-icon-open');
@@ -140,8 +141,19 @@
 		setMenuState(!isOpen);
 	});
 
-	menu?.querySelectorAll('a').forEach((link) => {
-		link.addEventListener('click', () => setMenuState(false));
+	header?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+		link.addEventListener('click', (event) => {
+			const href = link.getAttribute('href');
+			if (!href || href === '#') return;
+
+			const target = document.getElementById(href.slice(1));
+			if (!target) return;
+
+			event.preventDefault();
+			setMenuState(false);
+			target.scrollIntoView({ behavior: 'instant' });
+			history.replaceState(null, '', href);
+		});
 	});
 
 	document.addEventListener('keydown', (event) => {
