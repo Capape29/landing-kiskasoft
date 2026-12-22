@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-	title = 'Kiskasoft | Software a la medida, automatización e IoT en Bucaramanga',
-	description = 'Empresa de ingeniería de software en Bucaramanga, Santander, Colombia. Desarrollamos software a la medida, automatización de procesos y soluciones IoT para empresas.',
+	title = 'Kiskasoft | De la idea a la solución — Software, automatización e IoT',
+	description = 'Empresa de ingeniería de software en Bucaramanga, Santander, Colombia. Diseñamos software a la medida, automatización de procesos y soluciones IoT para empresas y emprendedores.',
 } = Astro.props;
 ---
 
@@ -21,8 +21,17 @@ const {
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 
+		<!-- Tipografías oficiales del Manual de Marca: Carlito (títulos/UI) y Caladea (equivalente libre de Cambria para cuerpo) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap"
+			rel="stylesheet"
+		/>
+
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta name="theme-color" content="#00002B" />
 
 		<!-- Open Graph -->
 		<meta property="og:title" content={title} />

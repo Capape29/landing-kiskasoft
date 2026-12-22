@@ -5,7 +5,7 @@ const miembros = [
 		iniciales: 'N1',
 		nombre: 'Nombre Placeholder',
 		rol: 'Ingeniería de Software',
-		resumen: 'Arquitectura de sistemas, levantamiento de requerimientos y desarrollo a la medida.',
+		resumen: 'Arquitectura de sistemas, levantamiento de necesidades y desarrollo a la medida.',
 		linkedin: '#',
 		github: '#',
 	},
@@ -13,7 +13,7 @@ const miembros = [
 		iniciales: 'N2',
 		nombre: 'Nombre Placeholder',
 		rol: 'Backend & APIs',
-		resumen: 'Diseño de servicios, modelado de datos, integraciones y seguridad de aplicaciones.',
+		resumen: 'Diseño de servicios, modelado de datos, integraciones y seguridad.',
 		linkedin: '#',
 		github: '#',
 	},
@@ -21,7 +21,7 @@ const miembros = [
 		iniciales: 'N3',
 		nombre: 'Nombre Placeholder',
 		rol: 'Frontend & UX',
-		resumen: 'Interfaces web rápidas, accesibles y adaptadas a flujos de trabajo reales.',
+		resumen: 'Interfaces claras, accesibles y pensadas para la operación diaria.',
 		linkedin: '#',
 		github: '#',
 	},
@@ -29,7 +29,7 @@ const miembros = [
 		iniciales: 'N4',
 		nombre: 'Nombre Placeholder',
 		rol: 'Automatización & Datos',
-		resumen: 'Integración entre herramientas, pipelines de información y reducción de carga operativa.',
+		resumen: 'Conexión entre herramientas, flujos automáticos y organización de información.',
 		linkedin: '#',
 		github: '#',
 	},
@@ -37,7 +37,7 @@ const miembros = [
 		iniciales: 'N5',
 		nombre: 'Nombre Placeholder',
 		rol: 'IoT & Sistemas',
-		resumen: 'Conectividad de dispositivos, captura de telemetría y monitoreo de activos en campo.',
+		resumen: 'Conectividad de dispositivos, captura de telemetría y monitoreo en campo.',
 		linkedin: '#',
 		github: '#',
 	},
@@ -48,14 +48,12 @@ const miembros = [
 <section id="equipo" class="section-muted border-y border-line-subtle">
 	<div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
 		<div class="max-w-2xl">
-			<p class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">
-				Equipo
-			</p>
-			<h2 class="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-				Un equipo de 5 personas enfocado en ingeniería aplicada
+			<p class="brand-eyebrow">// Equipo</p>
+			<h2 class="brand-heading mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
+				Cinco personas acompañando cada proyecto de cerca
 			</h2>
-			<p class="mt-3 text-base leading-relaxed text-ink-secondary">
-				Combinamos desarrollo de software, automatización e integración de hardware para abordar cada proyecto de extremo a extremo y trabajar de forma directa con tu equipo.
+			<p class="mt-4 text-base leading-relaxed text-ink-secondary">
+				Trabajamos en equipo desde el análisis hasta el despliegue, combinando software, automatización e integración de hardware con trato directo, honestidad y transparencia.
 			</p>
 		</div>
 
@@ -63,23 +61,23 @@ const miembros = [
 			{miembros.map((miembro, index) => (
 				<article
 					class:list={[
-						'flex h-full flex-col rounded-xl border border-line-subtle bg-surface-elevated p-6 transition-colors hover:border-line-strong lg:col-span-2',
+						'flex h-full flex-col rounded-2xl border border-line-subtle bg-surface-elevated p-6 transition-colors hover:border-brand-navy lg:col-span-2',
 						index === 3 && 'lg:col-start-2',
 						index === 4 && 'sm:col-span-2 lg:col-span-2 lg:col-start-4',
 					]}
 				>
 					<div class="flex items-center gap-4">
 						<div
-							class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-muted font-mono text-sm font-semibold text-ink-primary"
+							class="font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-brand-navy bg-brand-navy text-sm font-bold text-brand-yellow"
 							aria-hidden="true"
 						>
 							{miembro.iniciales}
 						</div>
 						<div class="min-w-0">
-							<h3 class="truncate text-base font-semibold text-ink-primary">
+							<h3 class="truncate text-base font-bold text-brand-navy">
 								{miembro.nombre}
 							</h3>
-							<p class="text-sm font-medium text-brand">
+							<p class="font-display text-sm font-bold text-ink-warm">
 								{miembro.rol}
 							</p>
 						</div>
@@ -89,10 +87,10 @@ const miembros = [
 						{miembro.resumen}
 					</p>
 
-					<div class="mt-5 flex items-center gap-3 border-t border-line-subtle pt-4">
+					<div class="mt-5 flex items-center gap-4 border-t border-line-subtle pt-4">
 						<a
 							href={miembro.linkedin}
-							class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-secondary transition-colors hover:text-brand"
+							class="font-display inline-flex items-center gap-1.5 text-xs font-bold text-ink-secondary transition-colors hover:text-brand-brown"
 							aria-label={`LinkedIn de ${miembro.nombre} (${miembro.rol})`}
 						>
 							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -102,7 +100,7 @@ const miembros = [
 						</a>
 						<a
 							href={miembro.github}
-							class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-secondary transition-colors hover:text-ink-primary"
+							class="font-display inline-flex items-center gap-1.5 text-xs font-bold text-ink-secondary transition-colors hover:text-brand-navy"
 							aria-label={`GitHub de ${miembro.nombre} (${miembro.rol})`}
 						>
 							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

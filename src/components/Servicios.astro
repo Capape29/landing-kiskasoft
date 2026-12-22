@@ -4,11 +4,11 @@ const servicios = [
 		numero: '01',
 		titulo: 'Desarrollo de Software a la Medida',
 		descripcion:
-			'Diseñamos y construimos aplicaciones web, sistemas internos y APIs robustas alineadas con los flujos y reglas de negocio de tu organización.',
+			'Diseñamos y construimos aplicaciones web, sistemas internos y servicios conectados según la forma de trabajar de tu organización, con arquitectura desacoplada y fácil de mantener.',
 		alcance: [
 			'Aplicaciones web y portales corporativos',
 			'Sistemas internos de gestión y operación',
-			'Diseño, desarrollo e integración de APIs',
+			'Diseño e integración de APIs',
 		],
 		icono: 'software',
 	},
@@ -16,7 +16,7 @@ const servicios = [
 		numero: '02',
 		titulo: 'Automatización de Procesos',
 		descripcion:
-			'Conectamos las herramientas que ya utilizas y automatizamos flujos operativos para reducir tareas manuales, errores y tiempos de espera.',
+			'Conectamos las herramientas que ya usas y automatizamos tareas repetitivas para que tu equipo dedique menos tiempo a reprocesos y más a lo que importa.',
 		alcance: [
 			'Integración entre sistemas y plataformas',
 			'Flujos operativos y validaciones automáticas',
@@ -28,7 +28,7 @@ const servicios = [
 		numero: '03',
 		titulo: 'Soluciones IoT',
 		descripcion:
-			'Implementamos soluciones de captura y transmisión de datos en campo para monitorear variables, equipos y activos en tiempo real.',
+			'Conectamos el mundo físico y el digital mediante captura de datos en campo, ayudándote a seguir el estado de equipos, variables y activos de forma oportuna.',
 		alcance: [
 			'Integración de sensores y dispositivos',
 			'Captura confiable de datos en campo',
@@ -43,22 +43,20 @@ const servicios = [
 <section id="servicios" class="section-light">
 	<div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
 		<div class="max-w-2xl">
-			<p class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">
-				Servicios
-			</p>
-			<h2 class="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-				Capacidades técnicas construidas para tu operación
+			<p class="brand-eyebrow">// Servicios</p>
+			<h2 class="brand-heading mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
+				Soluciones pensadas para la realidad de tu operación
 			</h2>
-			<p class="mt-3 text-base leading-relaxed text-ink-secondary">
-				Nos enfocamos en resolver necesidades reales con soluciones propias y mantenibles, adaptadas a la arquitectura y el ritmo de cada empresa.
+			<p class="mt-4 text-base leading-relaxed text-ink-secondary">
+				Construimos herramientas claras, estables y preparadas para evolucionar con tu empresa, evitando soluciones rígidas o promesas que no se ajusten a tus necesidades.
 			</p>
 		</div>
 
 		<div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
 			{servicios.map((servicio) => (
-				<article class="service-card flex h-full flex-col rounded-xl border border-line-subtle bg-surface-base p-6 transition-colors hover:border-line-strong sm:p-7">
+				<article class="service-card flex h-full flex-col rounded-2xl border border-line-subtle bg-surface-warm-soft p-6 transition-colors hover:border-brand-navy sm:p-7">
 					<div class="flex items-center justify-between">
-						<span class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line-subtle bg-brand-soft text-brand">
+						<span class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-navy bg-brand-yellow text-brand-navy">
 							{servicio.icono === 'software' && (
 								<svg
 									class="h-5 w-5"
@@ -108,12 +106,12 @@ const servicios = [
 								</svg>
 							)}
 						</span>
-						<span class="font-mono text-xs font-medium text-ink-muted">
+						<span class="font-mono text-xs font-semibold text-ink-warm">
 							{servicio.numero}
 						</span>
 					</div>
 
-					<h3 class="mt-5 text-lg font-semibold leading-snug text-ink-primary">
+					<h3 class="mt-5 text-lg font-bold leading-snug text-brand-navy">
 						{servicio.titulo}
 					</h3>
 
@@ -121,10 +119,10 @@ const servicios = [
 						{servicio.descripcion}
 					</p>
 
-					<ul class="mt-6 space-y-2 border-t border-line-subtle pt-4 text-xs text-ink-secondary">
+					<ul class="mt-6 space-y-2 border-t border-line-subtle pt-4 text-sm text-ink-secondary">
 						{servicio.alcance.map((item) => (
-							<li class="flex items-start gap-2">
-								<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow ring-1 ring-brand-navy" aria-hidden="true"></span>
 								<span>{item}</span>
 							</li>
 						))}

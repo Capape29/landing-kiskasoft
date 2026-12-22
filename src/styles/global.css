@@ -1,51 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  /* Superficies para alternar ritmo visual entre secciones consecutivas */
-  --surface-base: #ffffff;
-  --surface-muted: #f3f5f8;
-  --surface-elevated: #ffffff;
-  --surface-dark: #0f172a;
-  --surface-dark-subtle: #162036;
+  /* Paleta oficial — Manual de Marca Kiskasoft (pág. 11) */
+  --brand-yellow: #fed020; /* Amarillo Benteveo */
+  --brand-ochre: #e3990a;  /* Ocre Benteveo */
+  --brand-brown: #5a321d;  /* Marrón Dorsal */
+  --brand-navy: #00002b;   /* Azul Marino Kiskasoft */
+  --brand-white: #fdfcfa;  /* Blanco Roto */
 
-  /* Tipografía de alto contraste */
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-inverse: #f8fafc;
-  --text-inverse-muted: #cbd5e1;
+  /* Superficies para alternar ritmo visual entre secciones consecutivas */
+  --surface-base: var(--brand-white);   /* Blanco Roto #FDFCFA */
+  --surface-muted: #f2ece0;             /* Arena/Marfil cálido derivado del manual */
+  --surface-elevated: var(--brand-white);
+  --surface-warm-soft: #faf6ee;         /* Elevación suave sobre crema */
+  --surface-dark: var(--brand-navy);    /* Azul Marino #00002B */
+  --surface-dark-subtle: #0d0d42;       /* Superficie elevada sobre #00002B */
+
+  /* Tipografía de alto contraste (WCAG AA/AAA) */
+  --text-primary: var(--brand-navy);    /* 19.5:1 sobre #FDFCFA · 16.9:1 sobre #F2ECE0 */
+  --text-secondary: #332f3d;            /* 12.6:1 sobre #FDFCFA · 10.9:1 sobre #F2ECE0 */
+  --text-muted: #554f5e;                /*  7.9:1 sobre #FDFCFA ·  6.9:1 sobre #F2ECE0 */
+  --text-warm: var(--brand-brown);      /* 10.7:1 sobre #FDFCFA ·  9.3:1 sobre #F2ECE0 */
+  --text-inverse: var(--brand-white);   /* 19.5:1 sobre #00002B */
+  --text-inverse-muted: #d6d6e8;        /* 13.5:1 sobre #00002B */
 
   /* Bordes */
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-dark: #1e293b;
+  --border-subtle: #d8d1c4;
+  --border-strong: #b4a996;
+  --border-navy: var(--brand-navy);
+  --border-dark: #20205c;
 
-  /* Acento corporativo de ingeniería */
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-soft: #eff6ff;
-  --accent-on-dark: #60a5fa;
-  --accent-contrast: #ffffff;
+  /* Acentos funcionales */
+  --accent: var(--brand-yellow);        /* Usar siempre con texto --brand-navy (13.5:1) */
+  --accent-hover: var(--brand-ochre);   /* Hover cálido, con texto --brand-navy (8.8:1) */
+  --accent-soft: #fff6cf;               /* Fondo tintado suave de acento */
+  --accent-on-dark: var(--brand-yellow);/* 13.5:1 sobre #00002B */
+  --accent-contrast: var(--brand-navy);
 
-  /* Estado / semántica sobria */
-  --focus-ring: #2563eb;
+  /* Estado / foco accesible */
+  --focus-ring: var(--brand-navy);
 }
 
 @theme {
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-ochre: var(--brand-ochre);
+  --color-brand-brown: var(--brand-brown);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-white: var(--brand-white);
+
   --color-surface-base: var(--surface-base);
   --color-surface-muted: var(--surface-muted);
   --color-surface-elevated: var(--surface-elevated);
+  --color-surface-warm-soft: var(--surface-warm-soft);
   --color-surface-dark: var(--surface-dark);
   --color-surface-dark-subtle: var(--surface-dark-subtle);
 
   --color-ink-primary: var(--text-primary);
   --color-ink-secondary: var(--text-secondary);
   --color-ink-muted: var(--text-muted);
+  --color-ink-warm: var(--text-warm);
   --color-ink-inverse: var(--text-inverse);
   --color-ink-inverse-muted: var(--text-inverse-muted);
 
   --color-line-subtle: var(--border-subtle);
   --color-line-strong: var(--border-strong);
+  --color-line-navy: var(--border-navy);
   --color-line-dark: var(--border-dark);
 
   --color-brand: var(--accent);
@@ -54,7 +73,10 @@
   --color-brand-light: var(--accent-on-dark);
   --color-brand-contrast: var(--accent-contrast);
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  /* Tipografías del Manual de Marca: Carlito (títulos/UI) y Cambria (cuerpo) */
+  /* Caladea es equivalente métrico libre de Cambria para sistemas sin Cambria local */
+  --font-display: "Carlito", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Cambria", "Caladea", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -79,12 +101,30 @@
     min-height: 100vh;
     background-color: var(--surface-base);
     color: var(--text-primary);
-    line-height: 1.6;
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  nav,
+  button,
+  label,
+  .font-display {
+    font-family: var(--font-display);
   }
 
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+  }
+
+  .section-dark :focus-visible {
+    outline-color: var(--brand-yellow);
   }
 }
 
@@ -102,4 +142,20 @@
 .section-dark {
   background-color: var(--surface-dark);
   color: var(--text-inverse);
+}
+
+/* Recurso editorial del manual: barra vertical izquierda junto a títulos de sección */
+.brand-heading {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 3px solid var(--brand-navy);
+}
+
+/* Recurso editorial del manual: etiqueta de sección estilo "// Sección" */
+.brand-eyebrow {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--brand-brown);
 }
