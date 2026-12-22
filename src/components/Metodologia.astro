@@ -1,4 +1,176 @@
+---
+const pasos = [
+	{
+		numero: '01',
+		titulo: 'Entendimiento',
+		resumen: 'Análisis del reto técnico o de negocio.',
+		detalle:
+			'Revisamos tu operación actual, las restricciones del entorno y los objetivos concretos para identificar dónde la tecnología genera mayor impacto.',
+	},
+	{
+		numero: '02',
+		titulo: 'Arquitectura y diseño',
+		resumen: 'Definición del alcance, stack y solución técnica.',
+		detalle:
+			'Estructuramos los componentes, integraciones y entregables clave con criterios de seguridad, escalabilidad y facilidad de mantenimiento.',
+	},
+	{
+		numero: '03',
+		titulo: 'Construcción iterativa',
+		resumen: 'Desarrollo ágil con entregables claros.',
+		detalle:
+			'Avanzamos en ciclos cortos con demostraciones verificables, permitiéndote validar cada etapa y tomar decisiones sobre resultados reales.',
+	},
+	{
+		numero: '04',
+		titulo: 'Despliegue y soporte',
+		resumen: 'Puesta en producción y acompañamiento.',
+		detalle:
+			'Acompañamos la salida a operación, entregamos documentación técnica y brindamos soporte para asegurar la estabilidad del sistema.',
+	},
+];
+---
+
 <!-- Metodologia: Cómo trabajamos (4 pasos) -->
-<section id="como-trabajamos" class="section-light">
-	<p>Placeholder: Metodología</p>
+<section id="metodologia" class="section-light">
+	<div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+		<div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+			<div class="lg:col-span-4">
+				<div class="lg:sticky lg:top-24">
+					<p class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">
+						Cómo trabajamos
+					</p>
+					<h2 class="mt-2 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+						Un proceso estructurado de principio a fin
+					</h2>
+					<p class="mt-3 text-base leading-relaxed text-ink-secondary">
+						Trabajamos en cuatro etapas bien definidas para mantener visibilidad técnica, cumplir compromisos y entregar soluciones listas para operar.
+					</p>
+				</div>
+			</div>
+
+			<div class="lg:col-span-8">
+				<div class="relative pl-12 sm:pl-16">
+					<!-- Pista base de la línea de tiempo -->
+					<div
+						class="timeline-track absolute bottom-6 left-[17px] top-6 w-0.5 sm:left-[19px]"
+						aria-hidden="true"
+					></div>
+
+					<!-- Barra de progreso vertical animada con scroll -->
+					<div
+						class="timeline-progress absolute bottom-6 left-[17px] top-6 w-0.5 sm:left-[19px]"
+						aria-hidden="true"
+					></div>
+
+					<ol class="space-y-6 sm:space-y-8">
+						{pasos.map((paso) => (
+							<li class="relative">
+								<span
+									class="timeline-node absolute -left-12 top-5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-brand bg-surface-base font-mono text-xs font-bold text-brand sm:-left-16 sm:h-10 sm:w-10"
+									aria-hidden="true"
+								>
+									{paso.numero}
+								</span>
+
+								<article class="timeline-step-card rounded-xl border border-line-subtle bg-surface-muted/55 p-5 transition-colors hover:border-line-strong sm:p-6">
+									<div class="flex flex-wrap items-baseline justify-between gap-2">
+										<h3 class="text-lg font-semibold text-ink-primary">
+											{paso.titulo}
+										</h3>
+										<span class="font-mono text-xs font-medium text-ink-muted">
+											Paso {paso.numero}
+										</span>
+									</div>
+									<p class="mt-1.5 text-sm font-medium text-brand">
+										{paso.resumen}
+									</p>
+									<p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+										{paso.detalle}
+									</p>
+								</article>
+							</li>
+						))}
+					</ol>
+				</div>
+			</div>
+		</div>
+	</div>
 </section>
+
+<style>
+	.timeline-track {
+		background-color: var(--border-subtle);
+	}
+
+	.timeline-progress {
+		background-color: var(--accent);
+		transform-origin: top;
+		transform: scaleY(1);
+	}
+
+	.timeline-node,
+	.timeline-step-card {
+		opacity: 1;
+		transform: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			@keyframes grow-line {
+				from {
+					transform: scaleY(0);
+				}
+				to {
+					transform: scaleY(1);
+				}
+			}
+
+			@keyframes step-enter {
+				from {
+					opacity: 0.55;
+					transform: translateY(14px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			@keyframes node-activate {
+				from {
+					opacity: 0.65;
+					transform: scale(0.88);
+				}
+				to {
+					opacity: 1;
+					transform: scale(1);
+				}
+			}
+
+			.timeline-progress {
+				animation-name: grow-line;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: view();
+				animation-range: cover 15% cover 65%;
+			}
+
+			.timeline-step-card {
+				animation-name: step-enter;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: view();
+				animation-range: entry 0% cover 30%;
+			}
+
+			.timeline-node {
+				animation-name: node-activate;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: view();
+				animation-range: entry 0% cover 28%;
+			}
+		}
+	}
+</style>
