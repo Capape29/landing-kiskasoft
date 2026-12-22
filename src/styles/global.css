@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  /* Superficies para alternar ritmo visual entre secciones consecutivas */
+  --surface-base: #ffffff;
+  --surface-muted: #f3f5f8;
+  --surface-elevated: #ffffff;
+  --surface-dark: #0f172a;
+  --surface-dark-subtle: #162036;
+
+  /* Tipografía de alto contraste */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #f8fafc;
+  --text-inverse-muted: #cbd5e1;
+
+  /* Bordes */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-dark: #1e293b;
+
+  /* Acento corporativo de ingeniería */
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-on-dark: #60a5fa;
+  --accent-contrast: #ffffff;
+
+  /* Estado / semántica sobria */
+  --focus-ring: #2563eb;
+}
+
+@theme {
+  --color-surface-base: var(--surface-base);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-subtle: var(--surface-dark-subtle);
+
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-inverse: var(--text-inverse);
+  --color-ink-inverse-muted: var(--text-inverse-muted);
+
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-line-dark: var(--border-dark);
+
+  --color-brand: var(--accent);
+  --color-brand-hover: var(--accent-hover);
+  --color-brand-soft: var(--accent-soft);
+  --color-brand-light: var(--accent-on-dark);
+  --color-brand-contrast: var(--accent-contrast);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface-base);
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Clases utilitarias para alternar fondos entre secciones */
+.section-light {
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+}
+
+.section-muted {
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.section-dark {
+  background-color: var(--surface-dark);
+  color: var(--text-inverse);
+}

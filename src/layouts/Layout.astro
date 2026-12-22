@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Kiskasoft | Software a la medida, automatización e IoT en Bucaramanga',
+	description = 'Empresa de ingeniería de software en Bucaramanga, Santander, Colombia. Desarrollamos software a la medida, automatización de procesos y soluciones IoT para empresas.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+
+		<title>{title}</title>
+		<meta name="description" content={description} />
+
+		<!-- Open Graph -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_CO" />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
