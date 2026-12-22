@@ -1,4 +1,138 @@
 <!-- Hero: Identidad de empresa, propuesta de valor y 2 botones -->
 <section id="inicio" class="section-light">
-	<p>Placeholder: Hero</p>
+	<div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+			<div class="lg:col-span-7">
+				<p class="inline-flex items-center gap-2 rounded-full border border-line-subtle bg-surface-muted px-3 py-1 text-xs font-medium text-ink-secondary">
+					<span class="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true"></span>
+					Bucaramanga, Santander · Colombia
+				</p>
+
+				<h1 class="mt-5 text-3xl font-bold leading-[1.12] tracking-tight text-ink-primary sm:text-4xl lg:text-5xl">
+					Ingeniería de software a la medida, automatización e IoT para operaciones reales
+				</h1>
+
+				<p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+					En <strong class="font-semibold text-ink-primary">Kiskasoft</strong> diseñamos, desarrollamos e integramos soluciones tecnológicas ajustadas a los procesos de tu organización, con foco en estabilidad, mantenibilidad y control operativo.
+				</p>
+
+				<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+					<a
+						href="#contacto"
+						class="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-brand-contrast transition-colors hover:bg-brand-hover"
+					>
+						Hablemos de tu proyecto
+					</a>
+					<a
+						href="#servicios"
+						class="inline-flex items-center justify-center rounded-lg border border-line-strong bg-surface-base px-5 py-3 text-sm font-semibold text-ink-primary transition-colors hover:bg-surface-muted"
+					>
+						Ver servicios
+					</a>
+				</div>
+
+				<ul class="mt-10 grid grid-cols-1 gap-3 border-t border-line-subtle pt-6 text-sm text-ink-secondary sm:grid-cols-3 sm:gap-4">
+					<li class="flex items-center gap-2">
+						<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<path d="M7 6L3.5 10L7 14M13 6L16.5 10L13 14" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+						<span>Software a la medida</span>
+					</li>
+					<li class="flex items-center gap-2">
+						<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<path d="M4 10H16M12 6L16 10L12 14" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+						<span>Automatización de procesos</span>
+					</li>
+					<li class="flex items-center gap-2">
+						<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<circle cx="10" cy="10" r="2.2" />
+							<path d="M5.8 14.2a6 6 0 0 1 0-8.4M14.2 5.8a6 6 0 0 1 0 8.4" stroke-linecap="round" />
+						</svg>
+						<span>Soluciones IoT</span>
+					</li>
+				</ul>
+			</div>
+
+			<div class="lg:col-span-5">
+				<div class="rounded-2xl border border-line-subtle bg-surface-muted p-4 sm:p-6">
+					<svg
+						viewBox="0 0 420 340"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						class="h-auto w-full"
+						role="img"
+						aria-label="Diagrama abstracto de arquitectura conectada entre software, automatización y nodos IoT"
+					>
+						<defs>
+							<pattern id="kiska-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+								<path d="M28 0H0V28" fill="none" stroke="var(--border-subtle)" stroke-width="1" />
+							</pattern>
+						</defs>
+
+						<!-- Retícula técnica de fondo -->
+						<rect x="1" y="1" width="418" height="338" rx="12" fill="var(--surface-base)" stroke="var(--border-subtle)" />
+						<rect x="1" y="1" width="418" height="338" rx="12" fill="url(#kiska-grid)" opacity="0.65" />
+
+						<!-- Enlaces ortogonales y diagonales -->
+						<path d="M98 84H168L210 126" stroke="var(--border-strong)" stroke-width="1.75" />
+						<path d="M322 84H252L210 126" stroke="var(--border-strong)" stroke-width="1.75" />
+						<path d="M210 126V214" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4" />
+						<path d="M210 214L118 258" stroke="var(--border-strong)" stroke-width="1.75" />
+						<path d="M210 214L302 258" stroke="var(--border-strong)" stroke-width="1.75" />
+						<path d="M72 170H154" stroke="var(--accent)" stroke-width="1.5" opacity="0.6" />
+						<path d="M266 170H348" stroke="var(--accent)" stroke-width="1.5" opacity="0.6" />
+						<path d="M118 258H302" stroke="var(--border-subtle)" stroke-width="1.5" />
+
+						<!-- Anillos de señal sutiles alrededor del núcleo -->
+						<circle cx="210" cy="170" r="68" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="3 5" />
+						<circle cx="210" cy="170" r="96" stroke="var(--accent)" stroke-width="1" opacity="0.22" />
+
+						<!-- Nodo superior izquierdo: API -->
+						<rect x="44" y="58" width="68" height="48" rx="8" fill="var(--surface-base)" stroke="var(--border-strong)" stroke-width="1.5" />
+						<circle cx="58" cy="74" r="3.5" fill="var(--accent)" />
+						<text x="58" y="94" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">API</text>
+
+						<!-- Nodo superior derecho: DATA -->
+						<rect x="308" y="58" width="68" height="48" rx="8" fill="var(--surface-base)" stroke="var(--border-strong)" stroke-width="1.5" />
+						<circle cx="322" cy="74" r="3.5" fill="var(--surface-dark)" />
+						<text x="322" y="94" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">DATA</text>
+
+						<!-- Nodo lateral izquierdo: FLOW -->
+						<circle cx="72" cy="170" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+						<circle cx="72" cy="170" r="6" fill="var(--accent)" />
+						<text x="72" y="208" text-anchor="middle" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="10">FLOW</text>
+
+						<!-- Nodo lateral derecho: EDGE -->
+						<circle cx="348" cy="170" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+						<circle cx="348" cy="170" r="6" fill="var(--surface-dark)" />
+						<text x="348" y="208" text-anchor="middle" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="10">EDGE</text>
+
+						<!-- Núcleo central: CORE -->
+						<rect x="154" y="126" width="112" height="88" rx="12" fill="var(--surface-dark)" stroke="var(--surface-dark)" stroke-width="1.5" />
+						<rect x="166" y="138" width="16" height="4" rx="2" fill="var(--accent-on-dark)" />
+						<rect x="186" y="138" width="8" height="4" rx="2" fill="var(--text-muted)" />
+						<text x="210" y="176" text-anchor="middle" fill="var(--text-inverse)" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="1.2">CORE</text>
+						<text x="210" y="195" text-anchor="middle" fill="var(--text-inverse-muted)" font-family="var(--font-mono)" font-size="9.5">SYS · v1</text>
+
+						<!-- Nodos inferiores: WEB e IoT -->
+						<rect x="64" y="244" width="108" height="48" rx="8" fill="var(--surface-base)" stroke="var(--border-strong)" stroke-width="1.5" />
+						<rect x="78" y="259" width="8" height="8" rx="2" fill="var(--surface-dark)" />
+						<text x="94" y="267" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">APP</text>
+						<text x="78" y="282" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9">SOFTWARE</text>
+
+						<rect x="248" y="244" width="108" height="48" rx="8" fill="var(--surface-base)" stroke="var(--accent)" stroke-width="1.5" />
+						<circle cx="266" cy="263" r="4" fill="var(--accent)" />
+						<text x="278" y="267" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">IOT</text>
+						<text x="262" y="282" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9">SENSORES</text>
+
+						<!-- Puntos de unión -->
+						<circle cx="168" cy="84" r="3" fill="var(--surface-base)" stroke="var(--border-strong)" stroke-width="1.5" />
+						<circle cx="252" cy="84" r="3" fill="var(--surface-base)" stroke="var(--border-strong)" stroke-width="1.5" />
+						<circle cx="210" cy="214" r="4" fill="var(--accent)" />
+					</svg>
+				</div>
+			</div>
+		</div>
+	</div>
 </section>
