@@ -11,8 +11,8 @@ const servicios = [
 			'Diseño, desarrollo e integración de APIs',
 		],
 		tecnologias: ['TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'APIs REST', 'Docker'],
-		imagen: '/images/servicio-software.webp',
-		altImagen: 'Ilustración de arquitectura de software modular y APIs',
+		imagen: '/images/servicio-software.jpeg',
+		altImagen: 'Portátil con un editor de código frente a dos monitores con diseños de aplicaciones web',
 		icono: 'software',
 	},
 	{
@@ -26,8 +26,8 @@ const servicios = [
 			'Consolidación y sincronización de datos',
 		],
 		tecnologias: ['Webhooks', 'n8n', 'Python', 'SQL', 'Colas de tareas', 'APIs'],
-		imagen: '/images/servicio-automatizacion.webp',
-		altImagen: 'Ilustración de flujos automatizados y conexión de sistemas',
+		imagen: '/images/servicio-automatizacion.jpeg',
+		altImagen: 'Diagrama de un flujo automatizado con varias integraciones de API en un portátil',
 		icono: 'automatizacion',
 	},
 	{
@@ -41,8 +41,8 @@ const servicios = [
 			'Monitoreo, alertas y trazabilidad operativa',
 		],
 		tecnologias: ['ESP32', 'MQTT', 'LoRaWAN', 'C/C++', 'InfluxDB', 'Dashboards web'],
-		imagen: '/images/servicio-iot.webp',
-		altImagen: 'Ilustración de nodos IoT, sensores y telemetría en campo',
+		imagen: '/images/servicio-iot.jpeg',
+		altImagen: 'Pruebas de un prototipo IoT con sensores y una placa de desarrollo junto a un portátil',
 		icono: 'iot',
 	},
 ];
@@ -76,138 +76,14 @@ const servicios = [
 						>
 							<!-- Portada visual: en escritorio ocupa el fondo completo y en móvil funciona como cabecera -->
 							<div class="service-media relative h-48 w-full overflow-hidden">
-								{/*
-									TODO: cuando tengas las imágenes finales en /public/images/, puedes activar:
-									<img
-										src={servicio.imagen}
-										alt={servicio.altImagen}
-										loading="lazy"
-										class="h-full w-full object-cover"
-									/>
-								*/}
-								{servicio.icono === 'software' && (
-									<svg
-										class="h-full w-full"
-										viewBox="0 0 800 560"
-										preserveAspectRatio="xMidYMid slice"
-										role="img"
-										aria-label={servicio.altImagen}
-									>
-										<defs>
-											<linearGradient id="bg-soft" x1="0" y1="0" x2="1" y2="1">
-												<stop offset="0%" stop-color="#00002b" />
-												<stop offset="100%" stop-color="#14144c" />
-											</linearGradient>
-											<pattern id="grid-soft" width="36" height="36" patternUnits="userSpaceOnUse">
-												<path d="M36 0H0V36" fill="none" stroke="#fdfcfa" stroke-opacity="0.06" stroke-width="1" />
-											</pattern>
-										</defs>
-										<rect width="800" height="560" fill="url(#bg-soft)" />
-										<rect width="800" height="560" fill="url(#grid-soft)" />
-										<circle cx="620" cy="140" r="210" fill="#fed020" fill-opacity="0.08" />
-										<circle cx="180" cy="40" r="140" fill="#e3990a" fill-opacity="0.08" />
-										<!-- Bloques de arquitectura y módulos -->
-										<g stroke-width="2" fill="none">
-											<path d="M120 140H260L320 200" stroke="#fed020" stroke-opacity="0.65" />
-											<path d="M220 280H400" stroke="#fdfcfa" stroke-opacity="0.3" stroke-dasharray="6 6" />
-											<path d="M400 120V320" stroke="#e3990a" stroke-opacity="0.5" />
-											<rect x="76" y="102" width="124" height="76" rx="12" fill="#0d0d42" stroke="#fdfcfa" stroke-opacity="0.28" />
-											<rect x="96" y="122" width="38" height="6" rx="3" fill="#fed020" />
-											<rect x="96" y="138" width="84" height="5" rx="2.5" fill="#fdfcfa" fill-opacity="0.35" />
-											<rect x="96" y="152" width="60" height="5" rx="2.5" fill="#fdfcfa" fill-opacity="0.22" />
-											<rect x="276" y="168" width="164" height="104" rx="14" fill="#fdfcfa" fill-opacity="0.06" stroke="#fed020" stroke-opacity="0.6" />
-											<rect x="298" y="192" width="18" height="18" rx="4" fill="#fed020" />
-											<rect x="328" y="196" width="88" height="6" rx="3" fill="#fdfcfa" fill-opacity="0.7" />
-											<rect x="298" y="226" width="120" height="5" rx="2.5" fill="#fdfcfa" fill-opacity="0.35" />
-											<rect x="298" y="242" width="94" height="5" rx="2.5" fill="#e3990a" fill-opacity="0.75" />
-											<circle cx="260" cy="140" r="6" fill="#00002b" stroke="#fed020" stroke-width="2.5" />
-											<circle cx="400" cy="120" r="6" fill="#fed020" />
-											<circle cx="400" cy="320" r="7" fill="#00002b" stroke="#fdfcfa" stroke-opacity="0.6" stroke-width="2" />
-											<rect x="520" y="96" width="150" height="88" rx="14" fill="#0d0d42" stroke="#fdfcfa" stroke-opacity="0.2" />
-											<path d="M558 130L544 144L558 158M632 130L646 144L632 158M604 124L586 164" stroke="#fed020" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-										</g>
-									</svg>
-								)}
-								{servicio.icono === 'automatizacion' && (
-									<svg
-										class="h-full w-full"
-										viewBox="0 0 800 560"
-										preserveAspectRatio="xMidYMid slice"
-										role="img"
-										aria-label={servicio.altImagen}
-									>
-										<defs>
-											<linearGradient id="bg-auto" x1="0" y1="0" x2="1" y2="1">
-												<stop offset="0%" stop-color="#3c2012" />
-												<stop offset="60%" stop-color="#5a321d" />
-												<stop offset="100%" stop-color="#1a0d08" />
-											</linearGradient>
-											<pattern id="dots-auto" width="32" height="32" patternUnits="userSpaceOnUse">
-												<circle cx="2" cy="2" r="1.4" fill="#fed020" fill-opacity="0.16" />
-											</pattern>
-										</defs>
-										<rect width="800" height="560" fill="url(#bg-auto)" />
-										<rect width="800" height="560" fill="url(#dots-auto)" />
-										<circle cx="140" cy="160" r="190" fill="#fed020" fill-opacity="0.09" />
-										<circle cx="640" cy="220" r="220" fill="#e3990a" fill-opacity="0.12" />
-										<!-- Tuberías y nodos de automatización -->
-										<g fill="none">
-											<path d="M60 150H230C270 150 270 250 310 250H490C530 250 530 140 570 140H740" stroke="#fed020" stroke-width="3" stroke-opacity="0.85" />
-											<path d="M60 280H190C240 280 240 340 290 340H510" stroke="#fdfcfa" stroke-width="2" stroke-opacity="0.32" stroke-dasharray="7 7" />
-											<path d="M230 150V300" stroke="#e3990a" stroke-width="2" stroke-opacity="0.6" />
-											<circle cx="140" cy="150" r="28" fill="#00002b" fill-opacity="0.45" stroke="#fed020" stroke-width="2.5" />
-											<circle cx="140" cy="150" r="8" fill="#fed020" />
-											<circle cx="310" cy="250" r="34" fill="#fed020" stroke="#00002b" stroke-width="2.5" />
-											<circle cx="310" cy="250" r="10" fill="#00002b" />
-											<circle cx="490" cy="250" r="24" fill="#fdfcfa" fill-opacity="0.12" stroke="#fdfcfa" stroke-opacity="0.55" stroke-width="2" />
-											<circle cx="490" cy="250" r="7" fill="#fdfcfa" />
-											<circle cx="630" cy="140" r="28" fill="#00002b" fill-opacity="0.45" stroke="#e3990a" stroke-width="2.5" />
-											<path d="M620 140L628 148L644 132" stroke="#fed020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-										</g>
-									</svg>
-								)}
-								{servicio.icono === 'iot' && (
-									<svg
-										class="h-full w-full"
-										viewBox="0 0 800 560"
-										preserveAspectRatio="xMidYMid slice"
-										role="img"
-										aria-label={servicio.altImagen}
-									>
-										<defs>
-											<linearGradient id="bg-iot" x1="0" y1="0" x2="1" y2="1">
-												<stop offset="0%" stop-color="#00002b" />
-												<stop offset="55%" stop-color="#0f103d" />
-												<stop offset="100%" stop-color="#2b1911" />
-											</linearGradient>
-										</defs>
-										<rect width="800" height="560" fill="url(#bg-iot)" />
-										<!-- Ondas de telemetría -->
-										<g fill="none">
-											<circle cx="240" cy="210" r="68" stroke="#fed020" stroke-opacity="0.55" stroke-width="2" />
-											<circle cx="240" cy="210" r="120" stroke="#e3990a" stroke-opacity="0.38" stroke-width="1.8" stroke-dasharray="6 8" />
-											<circle cx="240" cy="210" r="180" stroke="#fdfcfa" stroke-opacity="0.16" stroke-width="1.5" />
-											<circle cx="240" cy="210" r="250" stroke="#fed020" stroke-opacity="0.1" stroke-width="1.5" />
-											<!-- Trazas PCB -->
-											<path d="M240 210H390L450 150H620" stroke="#fed020" stroke-width="2.2" stroke-opacity="0.7" />
-											<path d="M240 210L340 310H540" stroke="#fdfcfa" stroke-width="1.8" stroke-opacity="0.32" />
-											<path d="M120 80L190 150H240" stroke="#e3990a" stroke-width="1.8" stroke-opacity="0.5" />
-											<!-- Nodo sensor central -->
-											<rect x="206" y="176" width="68" height="68" rx="14" fill="#fed020" stroke="#00002b" stroke-width="3" />
-											<circle cx="240" cy="210" r="13" fill="#00002b" />
-											<circle cx="240" cy="210" r="5" fill="#fed020" />
-											<!-- Nodos periféricos -->
-											<circle cx="450" cy="150" r="12" fill="#00002b" stroke="#fed020" stroke-width="2.5" />
-											<circle cx="620" cy="150" r="16" fill="#5a321d" stroke="#fdfcfa" stroke-opacity="0.6" stroke-width="2" />
-											<circle cx="340" cy="310" r="10" fill="#e3990a" />
-											<circle cx="120" cy="80" r="9" fill="#00002b" stroke="#fdfcfa" stroke-opacity="0.55" stroke-width="2" />
-										</g>
-									</svg>
-								)}
-
-								<!-- Scrim para contraste AA/AAA de la cabecera sobre cualquier imagen o SVG -->
+								<img
+									src={servicio.imagen}
+									alt={servicio.altImagen}
+									loading="lazy"
+									class="w-full h-full object-cover"
+								/>
 								<div
-									class="service-scrim pointer-events-none absolute inset-0"
+									class="bg-gradient-to-t from-[#00002B]/85 via-[#00002B]/30 to-transparent pointer-events-none absolute inset-0"
 									aria-hidden="true"
 								></div>
 
@@ -269,7 +145,7 @@ const servicios = [
 										)}
 									</span>
 
-									<h3 class="service-card-title text-lg font-bold leading-snug text-brand-white">
+									<h3 class="service-card-title text-lg font-bold leading-snug text-brand-white [text-shadow:0_1px_4px_var(--brand-navy)]">
 										{servicio.titulo}
 									</h3>
 								</div>
@@ -352,15 +228,6 @@ const servicios = [
 
 <style>
 	/* Estado base y fallback: 3 tarjetas completas, siempre visibles, sin altura fija ni sticky */
-	.service-scrim {
-		background: linear-gradient(
-			to top,
-			rgb(0 0 43 / 0.92) 0%,
-			rgb(0 0 43 / 0.45) 55%,
-			rgb(0 0 43 / 0.15) 100%
-		);
-	}
-
 	.servicios-indicator {
 		display: none;
 	}

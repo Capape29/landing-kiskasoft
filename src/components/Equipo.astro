@@ -3,6 +3,7 @@
 const miembros = [
 	{
 		iniciales: 'JL',
+		foto: '/images/julian-lizcano.png',
 		nombre: 'Julián Lizcano',
 		rol: 'Equipo Kiskasoft',
 		linkedin: 'https://www.linkedin.com/in/jjlizcano/',
@@ -10,6 +11,7 @@ const miembros = [
 	},
 	{
 		iniciales: 'HC',
+		foto: '/images/helbert-correa.jpg',
 		nombre: 'Helbert Correa',
 		rol: 'Equipo Kiskasoft',
 		linkedin: 'https://www.linkedin.com/in/helber-alexeiv-correa-uribe-68a4ba338/',
@@ -17,6 +19,7 @@ const miembros = [
 	},
 	{
 		iniciales: 'CP',
+		foto: '/images/camilo-palacio.jpg',
 		nombre: 'Camilo Palacio',
 		rol: 'Equipo Kiskasoft',
 		linkedin: 'https://www.linkedin.com/in/camilopalacioperez/',
@@ -66,7 +69,9 @@ const miembros = [
 							class="font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-brand-navy bg-brand-navy text-sm font-bold text-brand-yellow"
 							aria-hidden="true"
 						>
-							{miembro.iniciales}
+							{miembro.foto ? (
+								<img src={miembro.foto} alt="" loading="lazy" class="h-full w-full rounded-full object-cover" />
+							) : miembro.iniciales}
 						</div>
 						<div class="min-w-0">
 							<h3 class="text-base font-bold leading-snug text-brand-navy">
