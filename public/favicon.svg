@@ -6,7 +6,7 @@
    id="svg1"
    width="720"
    height="720"
-   viewBox="96 101 501 501"
+   viewBox="5.5 10.5 682 682"
    sodipodi:docname="isotipo.svg"
    inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
    inkscape:export-filename="isotipo-transparent.jpg"
@@ -88,7 +88,7 @@
        opacity="0.14901961"
        empspacing="5"
        enabled="true"
-       visible="false" /></sodipodi:namedview><g
+       visible="false" /></sodipodi:namedview><circle cx="346.5" cy="351.5" r="341" fill="#fff"/><g
      id="g2"
      transform="translate(-244.52298,-172.7442)"
      inkscape:export-filename="isotipo-cutout.svg"
