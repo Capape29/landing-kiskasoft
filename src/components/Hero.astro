@@ -3,17 +3,14 @@
 	<div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
 		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
 			<div class="lg:col-span-7">
-				<div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-brand-navy bg-surface-muted/70 px-3.5 py-1">
-					<span class="h-2 w-2 rounded-full bg-brand-yellow ring-1 ring-brand-navy" aria-hidden="true"></span>
-					<span class="font-display text-xs font-bold tracking-[0.04em] text-brand-navy uppercase">
-						¡De la idea a la solución!
+				<h1 class="text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl lg:text-5xl">
+					<span class="summary">Software a la medida, Internet de las Cosas y automatización</span>
+					<span class="services" aria-hidden="true">
+						<span>Software a la medida</span>
+						<span>Internet de las Cosas</span>
+						<span>Automatización</span>
 					</span>
-					<span class="text-xs text-ink-warm" aria-hidden="true">·</span>
-					<span class="text-xs text-ink-warm">Bucaramanga, Colombia</span>
-				</div>
-
-				<h1 class="mt-6 text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl lg:text-5xl">
-					Software a la medida, automatización e IoT para retos reales
+					para retos reales
 				</h1>
 
 				<p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
@@ -69,3 +66,28 @@
 		</div>
 	</div>
 </section>
+
+<style>
+	.services { display: none; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-name: service-fade) {
+			.summary { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+			.services { display: grid; }
+			.services span {
+				grid-area: 1 / 1;
+				color: var(--brand-brown);
+				text-decoration: underline solid var(--brand-yellow) 0.09em;
+				text-underline-offset: 0.1em;
+				opacity: 0;
+				animation: service-fade 12s ease-in-out -0.5s infinite;
+			}
+			.services span:nth-child(2) { animation-delay: 3.5s; }
+			.services span:nth-child(3) { animation-delay: 7.5s; }
+			@keyframes service-fade {
+				0%, 33.333%, 100% { opacity: 0; }
+				4%, 29% { opacity: 1; }
+			}
+		}
+	}
+</style>
