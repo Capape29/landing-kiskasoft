@@ -1,7 +1,6 @@
 ---
 const servicios = [
 	{
-		numero: '01',
 		titulo: 'Desarrollo de Software a la Medida',
 		descripcion:
 			'Diseñamos y construimos soluciones digitales según la forma real de trabajar de tu organización. Apostamos por arquitecturas desacopladas y mantenibles que te dan libertad de evolución y despliegue.',
@@ -10,13 +9,19 @@ const servicios = [
 			'Sistemas internos de gestión y operación',
 			'Diseño, desarrollo e integración de APIs',
 		],
-		tecnologias: ['TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'APIs REST', 'Docker'],
+		tecnologias: [
+			{ nombre: 'TypeScript', logo: 'typescript' },
+			{ nombre: 'Node.js', logo: 'nodedotjs' },
+			{ nombre: 'Python', logo: 'python' },
+			{ nombre: 'PostgreSQL', logo: 'postgresql' },
+			{ nombre: 'APIs REST', logo: 'rest' },
+			{ nombre: 'Docker', logo: 'docker' },
+		],
 		imagen: '/images/servicio-software.jpeg',
 		altImagen: 'Portátil con un editor de código frente a dos monitores con diseños de aplicaciones web',
 		icono: 'software',
 	},
 	{
-		numero: '02',
 		titulo: 'Automatización de Procesos',
 		descripcion:
 			'Conectamos las plataformas que ya utilizas y automatizamos validaciones, sincronizaciones y reportes repetitivos, para que tu equipo dedique menos tiempo a reprocesos y trabaje con información confiable.',
@@ -25,13 +30,19 @@ const servicios = [
 			'Flujos operativos y validaciones automáticas',
 			'Consolidación y sincronización de datos',
 		],
-		tecnologias: ['Webhooks', 'n8n', 'Python', 'SQL', 'Colas de tareas', 'APIs'],
+		tecnologias: [
+			{ nombre: 'Webhooks', logo: 'webhooks' },
+			{ nombre: 'n8n', logo: 'n8n' },
+			{ nombre: 'Python', logo: 'python' },
+			{ nombre: 'SQL', logo: 'sql' },
+			{ nombre: 'Colas de tareas', logo: 'cola' },
+			{ nombre: 'APIs', logo: 'api' },
+		],
 		imagen: '/images/servicio-automatizacion.jpeg',
 		altImagen: 'Diagrama de un flujo automatizado con varias integraciones de API en un portátil',
 		icono: 'automatizacion',
 	},
 	{
-		numero: '03',
 		titulo: 'Internet de las Cosas (IoT)',
 		descripcion:
 			'Conectamos el mundo físico y el digital mediante hardware, comunicación confiable y plataformas de seguimiento. Te ayudamos a observar variables, equipos y activos en campo de forma clara y oportuna.',
@@ -40,7 +51,15 @@ const servicios = [
 			'Captura y transmisión confiable de telemetría',
 			'Monitoreo, alertas y trazabilidad operativa',
 		],
-		tecnologias: ['ESP32', 'MQTT', 'LoRaWAN', 'C/C++', 'InfluxDB', 'Dashboards web'],
+		tecnologias: [
+			{ nombre: 'ESP32', logo: 'espressif' },
+			{ nombre: 'MQTT', logo: 'mqtt' },
+			{ nombre: 'LoRaWAN', logo: 'radio' },
+			{ nombre: 'C', logo: 'c' },
+			{ nombre: 'C++', logo: 'cplusplus' },
+			{ nombre: 'InfluxDB', logo: 'influxdb' },
+			{ nombre: 'Dashboards web', logo: 'panel' },
+		],
 		imagen: '/images/servicio-iot.jpeg',
 		altImagen: 'Pruebas de un prototipo IoT con sensores y una placa de desarrollo junto a un portátil',
 		icono: 'iot',
@@ -59,7 +78,7 @@ const servicios = [
 				<div class="servicios-header max-w-2xl">
 					<p class="brand-eyebrow">// Servicios</p>
 					<h2 class="brand-heading mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
-						Soluciones pensadas para la realidad de tu operación
+						Convertimos retos en soluciones tecnológicas
 					</h2>
 					<p class="servicios-intro mt-3 text-base leading-relaxed text-ink-secondary">
 						Construimos herramientas claras, estables y preparadas para evolucionar con tu empresa, evitando soluciones rígidas o promesas que no se ajusten a tus necesidades.
@@ -91,11 +110,6 @@ const servicios = [
 									class="bg-gradient-to-t from-[#00002B]/85 via-[#00002B]/30 to-transparent pointer-events-none absolute inset-0"
 									aria-hidden="true"
 								></div>
-
-								<!-- Índice superior -->
-								<span class="absolute left-4 top-4 rounded-full border border-brand-yellow/60 bg-brand-navy/75 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-brand-yellow backdrop-blur-xs">
-									{servicio.numero}
-								</span>
 
 								<!-- Ícono y título visibles SIEMPRE en todos los estados -->
 								<div class="service-cover-content absolute inset-x-0 bottom-0 flex flex-col gap-2.5 p-4 sm:p-5">
@@ -166,7 +180,7 @@ const servicios = [
 								]}
 							>
 								<p class="service-detail-eyebrow hidden font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-warm">
-									{servicio.numero} · Detalle del servicio
+									Detalle del servicio
 								</p>
 
 								<p class="service-detail-desc text-sm leading-relaxed text-ink-secondary">
@@ -191,10 +205,10 @@ const servicios = [
 									<p class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-warm">
 										Tecnologías clave
 									</p>
-									<ul class="flex flex-wrap gap-1.5" aria-label={`Tecnologías de ${servicio.titulo}`}>
-										{servicio.tecnologias.map((tech) => (
-											<li class="rounded-full border border-line-strong bg-surface-base px-2.5 py-0.5 font-mono text-[11px] font-medium text-brand-navy">
-												{tech}
+									<ul class="flex flex-wrap gap-2" aria-label={`Tecnologías de ${servicio.titulo}`}>
+										{servicio.tecnologias.map(({ nombre, logo }) => (
+											<li class="grid size-8 place-items-center rounded-lg hover:bg-brand-soft motion-safe:transition motion-safe:hover:scale-110" title={nombre}>
+												<img src={`/images/tecnologias/${logo}.svg`} alt={nombre} width="26" height="26" />
 											</li>
 										))}
 									</ul>
@@ -203,29 +217,6 @@ const servicios = [
 						</article>
 					))}
 				</div>
-
-				<!-- Indicador discreto sincronizado (solo visible en escritorio animado) -->
-				<div class="servicios-indicator" aria-hidden="true">
-					<div class="flex items-center justify-between gap-6">
-						<div class="indicator-counter relative h-5 w-52 shrink-0 font-mono text-xs font-semibold text-brand-navy">
-							<span class="indicator-label indicator-label-0">Resumen · 3 áreas</span>
-							<span class="indicator-label indicator-label-1">01 / 03 · Software</span>
-							<span class="indicator-label indicator-label-2">02 / 03 · Automatización</span>
-							<span class="indicator-label indicator-label-3">03 / 03 · IoT</span>
-						</div>
-
-						<div class="flex flex-1 items-center gap-4">
-							<div class="relative h-1 w-full overflow-hidden rounded-full bg-line-subtle">
-								<div class="indicator-bar h-full w-full rounded-full bg-brand-ochre"></div>
-							</div>
-							<div class="flex shrink-0 items-center gap-2">
-								<span class="indicator-dot indicator-dot-1 h-2.5 w-2.5 rounded-full border border-brand-navy bg-brand-yellow"></span>
-								<span class="indicator-dot indicator-dot-2 h-2.5 w-2.5 rounded-full border border-brand-navy bg-brand-yellow"></span>
-								<span class="indicator-dot indicator-dot-3 h-2.5 w-2.5 rounded-full border border-brand-navy bg-brand-yellow"></span>
-							</div>
-						</div>
-					</div>
-				</div>
 			</div>
 		</div>
 	</div>
@@ -233,10 +224,6 @@ const servicios = [
 
 <style>
 	/* Estado base y fallback: 3 tarjetas completas, siempre visibles, sin altura fija ni sticky */
-	.servicios-indicator {
-		display: none;
-	}
-
 	.service-card {
 		opacity: 1;
 	}
@@ -279,7 +266,7 @@ const servicios = [
 				width: 100%;
 				max-width: 96rem;
 				flex-direction: column;
-				justify-content: space-between;
+				justify-content: center;
 				padding-top: 5.25rem;
 				padding-bottom: 1.5rem;
 				padding-inline: 2rem;
@@ -494,212 +481,6 @@ const servicios = [
 
 			.service-detail-3 {
 				animation-name: detail-3;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --servicios-timeline;
-				animation-range: contain 0% contain 100%;
-			}
-
-			/* Indicador inferior sincronizado */
-			.servicios-indicator {
-				display: block;
-				width: 100%;
-				border-top: 1px solid var(--border-subtle);
-				padding-top: 0.9rem;
-			}
-
-			.indicator-label {
-				position: absolute;
-				inset: 0;
-				display: flex;
-				align-items: center;
-				white-space: nowrap;
-			}
-
-			.indicator-bar {
-				transform-origin: left;
-			}
-
-			@keyframes indicator-progress {
-				0%,
-				12% {
-					transform: scaleX(0.1);
-				}
-				38% {
-					transform: scaleX(0.4);
-				}
-				66% {
-					transform: scaleX(0.7);
-				}
-				95%,
-				100% {
-					transform: scaleX(1);
-				}
-			}
-
-			@keyframes label-0 {
-				0%,
-				12% {
-					opacity: 1;
-					transform: translateY(0);
-				}
-				16%,
-				100% {
-					opacity: 0;
-					transform: translateY(-6px);
-				}
-			}
-
-			@keyframes label-1 {
-				0%,
-				13% {
-					opacity: 0;
-					transform: translateY(6px);
-				}
-				17%,
-				38% {
-					opacity: 1;
-					transform: translateY(0);
-				}
-				42%,
-				100% {
-					opacity: 0;
-					transform: translateY(-6px);
-				}
-			}
-
-			@keyframes label-2 {
-				0%,
-				40% {
-					opacity: 0;
-					transform: translateY(6px);
-				}
-				44%,
-				66% {
-					opacity: 1;
-					transform: translateY(0);
-				}
-				70%,
-				100% {
-					opacity: 0;
-					transform: translateY(-6px);
-				}
-			}
-
-			@keyframes label-3 {
-				0%,
-				68% {
-					opacity: 0;
-					transform: translateY(6px);
-				}
-				72%,
-				100% {
-					opacity: 1;
-					transform: translateY(0);
-				}
-			}
-
-			@keyframes dot-1 {
-				0%,
-				12%,
-				42%,
-				100% {
-					opacity: 0.3;
-					transform: scale(0.8);
-				}
-				16%,
-				38% {
-					opacity: 1;
-					transform: scale(1.15);
-				}
-			}
-
-			@keyframes dot-2 {
-				0%,
-				40%,
-				70%,
-				100% {
-					opacity: 0.3;
-					transform: scale(0.8);
-				}
-				44%,
-				66% {
-					opacity: 1;
-					transform: scale(1.15);
-				}
-			}
-
-			@keyframes dot-3 {
-				0%,
-				68% {
-					opacity: 0.3;
-					transform: scale(0.8);
-				}
-				72%,
-				100% {
-					opacity: 1;
-					transform: scale(1.15);
-				}
-			}
-
-			.indicator-bar {
-				animation-name: indicator-progress;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --servicios-timeline;
-				animation-range: contain 0% contain 100%;
-			}
-
-			.indicator-label-0 {
-				animation-name: label-0;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --servicios-timeline;
-				animation-range: contain 0% contain 100%;
-			}
-
-			.indicator-label-1 {
-				animation-name: label-1;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --servicios-timeline;
-				animation-range: contain 0% contain 100%;
-			}
-
-			.indicator-label-2 {
-				animation-name: label-2;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --servicios-timeline;
-				animation-range: contain 0% contain 100%;
-			}
-
-			.indicator-label-3 {
-				animation-name: label-3;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --servicios-timeline;
-				animation-range: contain 0% contain 100%;
-			}
-
-			.indicator-dot-1 {
-				animation-name: dot-1;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --servicios-timeline;
-				animation-range: contain 0% contain 100%;
-			}
-
-			.indicator-dot-2 {
-				animation-name: dot-2;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --servicios-timeline;
-				animation-range: contain 0% contain 100%;
-			}
-
-			.indicator-dot-3 {
-				animation-name: dot-3;
 				animation-timing-function: linear;
 				animation-fill-mode: both;
 				animation-timeline: --servicios-timeline;
