@@ -152,3 +152,11 @@
   line-height: 1.4;
   color: var(--brand-brown);
 }
+
+.section-dark .brand-heading {
+  border-left-color: var(--accent-on-dark);
+}
+
+.section-dark .brand-eyebrow {
+  color: var(--accent-on-dark);
+}

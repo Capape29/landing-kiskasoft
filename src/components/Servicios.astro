@@ -51,6 +51,9 @@ const servicios = [
 <!-- Servicios: Software a la medida, Automatización de procesos y Soluciones IoT -->
 <section id="servicios" class="section-light">
 	<div class="servicios-track">
+		{servicios.map(({ icono }) => (
+			<span id={`panel-${icono}`} class="panel-anchor" aria-hidden="true"></span>
+		))}
 		<div class="servicios-stage w-full">
 			<div class="servicios-inner mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
 				<div class="servicios-header max-w-2xl">
@@ -67,7 +70,9 @@ const servicios = [
 				<div class="servicios-accordion mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
 					{servicios.map((servicio, index) => (
 						<article
+							id={`servicio-${servicio.icono}`}
 							class:list={[
+								'scroll-mt-24',
 								'service-card relative flex flex-col overflow-hidden rounded-2xl border border-brand-navy bg-surface-warm-soft',
 								index === 0 && 'service-card-1',
 								index === 1 && 'service-card-2',
@@ -244,7 +249,14 @@ const servicios = [
 	/* Acordeón horizontal continuo guiado por scroll solo en escritorio con soporte real */
 	@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) {
+			/* El acordeón recorre 260vh. Cada ancla cae en el tramo abierto de su panel. */
+			.panel-anchor { position: absolute; width: 1px; height: 1px; }
+			#panel-software { top: 65vh; }
+			#panel-automatizacion { top: 143vh; }
+			#panel-iot { top: 221vh; }
+
 			.servicios-track {
+				position: relative;
 				height: 360vh;
 				view-timeline-name: --servicios-timeline;
 				view-timeline-axis: block;
