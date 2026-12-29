@@ -1,40 +1,70 @@
-<section id="productos" class="border-t border-line-subtle bg-surface-warm-soft" aria-labelledby="productos-titulo">
-	<div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-2 lg:px-8 lg:py-24">
-		<div>
-			<p class="brand-eyebrow">// Productos</p>
-			<h2 id="productos-titulo" class="brand-heading mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
-				Productos en construcción
-			</h2>
-			<p class="mt-4 text-base leading-relaxed text-ink-secondary">
-				Pronto podrás conocer aquí los productos que estamos desarrollando en Kiskasoft.
-			</p>
-		</div>
+﻿---
+const productos = [
+	{ nombre: 'Kiskasoft Clinic Suite', icono: 'clinica' },
+	{ nombre: 'Smart irrigation project', icono: 'riego' },
+	{ nombre: 'Kiskasoft for business', icono: 'negocio' },
+];
+---
 
-		<svg
-			class="mx-auto h-auto max-w-full text-brand-navy"
-			width="384"
-			height="216"
-			viewBox="0 0 320 180"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="2"
-			stroke-linejoin="round"
-			stroke-linecap="round"
-			aria-hidden="true"
-		>
-			<!-- Grúa ensamblando módulos -->
-			<path d="M24 164h272M80 34l22-26 112 26M102 8v26" />
-			<path d="M80 164V46h22v118M80 46l22 24-22 24 22 24-22 24 22 22" />
-			<path fill="var(--brand-yellow)" d="M46 34h208v12H46zM68 152h46v12H68z" />
-			<path fill="var(--surface-base)" d="M102 46h20l8 16v12h-28z" />
-			<path d="M110 54v10h12M52 46v14h18V46M207 46v16l-17 14m17-14 17 14" />
-			<rect x="188" y="76" width="38" height="36" rx="5" fill="var(--brand-yellow)" />
-			<path d="M200 90l-5 4 5 4m14-8 5 4-5 4m-5-11-4 14" />
-			<g fill="var(--surface-base)">
-				<rect x="144" y="128" width="38" height="36" rx="5" />
-				<rect x="232" y="128" width="38" height="36" rx="5" />
-			</g>
-			<rect x="188" y="128" width="38" height="36" rx="5" stroke-dasharray="4 5" />
-		</svg>
+<section id="productos" class="border-t border-line-subtle bg-surface-warm-soft" aria-labelledby="productos-titulo">
+	<div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+		<p class="brand-eyebrow">// Productos</p>
+		<h2 id="productos-titulo" class="brand-heading mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
+			Productos en desarrollo
+		</h2>
+
+		<div class="mx-auto mt-10 max-w-4xl text-brand-navy">
+			<svg class="w-full" viewBox="0 0 720 268" fill="none" stroke="currentColor"
+				stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+				<!-- Gr?a p?rtico con una caja suspendida sobre el puesto central -->
+				<path d="M8 260h704M30 46l72-34h516l72 34M102 12v34m516-34v34" />
+				<path d="M102 46l43-34 43 34 43-34 43 34 43-34 43 34 43-34 43 34 43-34 43 34 43-34 43 34" />
+				{[18, 672].map(x => (
+					<g transform={'translate(' + x + ' 0)'}>
+						<path d="M0 248V62h30v186M0 62l30 31-30 31 30 31-30 31 30 31-30 31" />
+						<rect x="-8" y="248" width="46" height="12" fill="var(--brand-yellow)" />
+					</g>
+				))}
+				<rect x="8" y="46" width="704" height="16" rx="3" fill="var(--brand-yellow)" />
+				<path d="M48 62h28l10 19v18H48Z" fill="var(--surface-base)" />
+				<path d="M58 72v14h16M360 68v24l-50 30m50-30 50 30" />
+				<rect x="338" y="42" width="44" height="26" rx="4" fill="var(--brand-navy)" />
+				<path d="M351 55h18" stroke="var(--brand-yellow)" />
+				<path d="M296 260v-16h128v16" stroke-dasharray="5 6" />
+				{productos.map(({ icono }, index) => (
+					<g transform={'translate(' + (140 + index * 220) + ' ' + (index === 1 ? 176 : 206) + ')'}>
+						<rect x="-62" y="-54" width="124" height="108" rx="10" fill="var(--brand-yellow)" />
+						<path d="M-50-42h2m96 0h2M-50 42h2m96 0h2" stroke-width="4" />
+						<g transform="scale(1.2)" stroke-width="3.5">
+							{icono === 'clinica' && (
+								<g>
+									<rect x="-21" y="-25" width="42" height="54" rx="5" fill="var(--surface-base)" />
+									<rect x="-10" y="-30" width="20" height="10" rx="3" fill="var(--brand-yellow)" />
+									<path d="M0-12V2M-7-5H7" stroke-width="5" />
+									<path d="M-12 11H12M-12 20H4" />
+								</g>
+							)}
+							{icono === 'riego' && (
+								<g>
+									<path d="M0-29Q-10-16-10-10a10 10 0 0 0 20 0Q10-16 0-29Z" fill="var(--surface-base)" />
+									<path d="M0 26v-9Q-23 19-25 1Q-3 0 0 17Q3 0 25 1Q23 19 0 17M-15 26h30" />
+								</g>
+							)}
+							{icono === 'negocio' && (
+								<g>
+									<rect x="-26" y="-16" width="52" height="38" rx="5" fill="var(--surface-base)" />
+									<path d="M-10-16v-8h20v8M-15 10V4M-5 10V-2M5 10V2M15 10V-8" />
+								</g>
+							)}
+						</g>
+					</g>
+				))}
+			</svg>
+			<ul class="mt-3 grid grid-cols-3 px-[4.1667%] text-center font-display text-sm font-bold sm:text-xl lg:text-2xl">
+				{productos.map(({ nombre }) => (
+					<li class="px-1 text-balance">{nombre}</li>
+				))}
+			</ul>
+		</div>
 	</div>
 </section>
