@@ -12,8 +12,27 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Layout>
+	<script slot="head" type="application/ld+json" is:inline>
+		{
+			"@context": "https://schema.org",
+			"@type": "Organization",
+			"name": "Kiskasoft",
+			"url": "https://kiskasoft.com/",
+			"logo": "https://kiskasoft.com/isotipo.svg",
+			"email": "contacto@kiskasoft.com",
+			"telephone": "+573152113850",
+			"address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Bucaramanga",
+				"addressRegion": "Santander",
+				"addressCountry": "CO"
+			},
+			"sameAs": ["https://www.linkedin.com/company/kiskasoft", "https://github.com/Kiskasoft"]
+		}
+	</script>
+	<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-brand focus:p-3">Saltar al contenido</a>
 	<Header />
-	<main>
+	<main id="contenido" tabindex="-1">
 		<Hero />
 		<Problemas />
 		<Servicios />

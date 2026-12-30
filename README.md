@@ -38,6 +38,15 @@ npm run build
 npm run preview
 ```
 
+## Verificación antes del despliegue
+
+Ejecuta `npm run predeploy` para compilar el sitio y ejecutar las pruebas de contacto y de las páginas generadas. El comando no publica el proyecto ni envía correos. Las pruebas simulan también un error de confirmación y muestran una advertencia con una referencia ficticia.
+
+- Las fotos originales están en `src/assets/`. Astro genera variantes WebP durante la compilación.
+- El dominio canónico es `https://kiskasoft.com/`. Si cambia, revisa la configuración de Astro, los datos estructurados, robots, sitemap y pruebas. La tarjeta de enlaces está en `public/images/kiskasoft-social.png`.
+- La política de seguridad del contenido se genera en Astro. Los encabezados de `vercel.json` se deben comprobar en el despliegue de Vercel. Verifica allí también una ruta inexistente y la vista previa al compartir el dominio definitivo.
+- El [borrador de tratamiento de datos](docs/privacidad-borrador.md) queda fuera de la compilación. Cuando esté aprobado, publica el texto y enlázalo en el aviso de Contacto.
+
 ## Formulario de contacto
 
 En desarrollo, `npm run dev` sirve la misma función `/api/contacto` que usa Vercel. La vista previa estática de Astro no ejecuta funciones. Si la función no está disponible o falta configuración, el botón prepara un borrador en el cliente de correo.

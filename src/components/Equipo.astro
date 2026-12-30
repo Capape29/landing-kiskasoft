@@ -1,8 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import julianLizcano from '../assets/julian-lizcano.png';
+import helbertCorrea from '../assets/helbert-correa.jpg';
+import camiloPalacio from '../assets/camilo-palacio.jpg';
+import ivanSuarez from '../assets/ivan-suarez.webp';
+import carlosAyala from '../assets/carlos-ayala.webp';
+
 const miembros = [
 	{
 		iniciales: 'JL',
-		foto: '/images/julian-lizcano.png',
+		foto: julianLizcano,
 		nombre: 'Julián Lizcano',
 		rol: 'Dirección y marketing',
 		linkedin: 'https://www.linkedin.com/in/jjlizcano/',
@@ -10,7 +17,7 @@ const miembros = [
 	},
 	{
 		iniciales: 'HC',
-		foto: '/images/helbert-correa.jpg',
+		foto: helbertCorrea,
 		nombre: 'Helbert Correa',
 		rol: 'Backend, aprendizaje automático y DevOps',
 		linkedin: 'https://www.linkedin.com/in/helber-alexeiv-correa-uribe-68a4ba338/',
@@ -18,7 +25,7 @@ const miembros = [
 	},
 	{
 		iniciales: 'CP',
-		foto: '/images/camilo-palacio.jpg',
+		foto: camiloPalacio,
 		nombre: 'Camilo Palacio',
 		rol: 'Frontend, ciberseguridad y redes',
 		linkedin: 'https://www.linkedin.com/in/camilopalacioperez/',
@@ -26,7 +33,7 @@ const miembros = [
 	},
 	{
 		iniciales: 'IS',
-		foto: '/images/ivan-suarez.webp',
+		foto: ivanSuarez,
 		nombre: 'Iván Suarez',
 		rol: 'Ingeniería de requisitos y gestión comercial',
 		linkedin: 'https://www.linkedin.com/in/ingenieroivansuarez/',
@@ -34,7 +41,7 @@ const miembros = [
 	},
 	{
 		iniciales: 'CA',
-		foto: '/images/carlos-ayala.webp',
+		foto: carlosAyala,
 		nombre: 'Carlos Ayala',
 		rol: 'IoT, ciberseguridad y desarrollo de software',
 		linkedin: 'https://www.linkedin.com/in/carlos-ayala-moreno-248581276/',
@@ -61,7 +68,7 @@ const miembros = [
 				<article class="perfil flex w-full items-center gap-5 sm:flex-col sm:gap-0 sm:text-center">
 					<div class="font-display grid size-24 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-brand-navy bg-surface-base font-bold shadow-[3px_4px_0_var(--brand-yellow)] sm:size-36 lg:size-40" aria-hidden="true">
 						{miembro.foto ? (
-							<img src={miembro.foto} alt="" loading="lazy" width="160" height="160" class="size-full object-cover" />
+							<Image src={miembro.foto} alt="" loading="lazy" width={Math.min(360, miembro.foto.width)} format="webp" quality={84} class="size-full object-cover" />
 						) : miembro.iniciales}
 					</div>
 					<div class="flex min-w-0 flex-1 flex-col sm:mt-6">

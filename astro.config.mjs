@@ -29,6 +29,18 @@ const contactoLocal = {
 };
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://kiskasoft.com',
+  markdown: { syntaxHighlight: false },
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'", "object-src 'none'", "base-uri 'none'",
+        "form-action 'self'", "font-src 'self' https://fonts.gstatic.com",
+        "img-src 'self' data:",
+      ],
+      styleDirective: { resources: ["'self'", 'https://fonts.googleapis.com'] },
+    },
+  },
   vite: {
     plugins: [tailwindcss(), contactoLocal]
   }

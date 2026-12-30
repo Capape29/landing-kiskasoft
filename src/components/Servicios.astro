@@ -1,4 +1,9 @@
 ---
+import { Image } from 'astro:assets';
+import servicioSoftware from '../assets/servicio-software.jpeg';
+import servicioAutomatizacion from '../assets/servicio-automatizacion.jpeg';
+import servicioIot from '../assets/servicio-iot.jpeg';
+
 const servicios = [
 	{
 		titulo: 'Desarrollo de Software a la Medida',
@@ -17,7 +22,7 @@ const servicios = [
 			{ nombre: 'APIs REST', logo: 'rest' },
 			{ nombre: 'Docker', logo: 'docker' },
 		],
-		imagen: '/images/servicio-software.jpeg',
+		imagen: servicioSoftware,
 		altImagen: 'Portátil con un editor de código frente a dos monitores con diseños de aplicaciones web',
 		icono: 'software',
 	},
@@ -38,7 +43,7 @@ const servicios = [
 			{ nombre: 'Colas de tareas', logo: 'cola' },
 			{ nombre: 'APIs', logo: 'api' },
 		],
-		imagen: '/images/servicio-automatizacion.jpeg',
+		imagen: servicioAutomatizacion,
 		altImagen: 'Diagrama de un flujo automatizado con varias integraciones de API en un portátil',
 		icono: 'automatizacion',
 	},
@@ -60,7 +65,7 @@ const servicios = [
 			{ nombre: 'InfluxDB', logo: 'influxdb' },
 			{ nombre: 'Dashboards web', logo: 'panel' },
 		],
-		imagen: '/images/servicio-iot.jpeg',
+		imagen: servicioIot,
 		altImagen: 'Pruebas de un prototipo IoT con sensores y una placa de desarrollo junto a un portátil',
 		icono: 'iot',
 	},
@@ -100,8 +105,10 @@ const servicios = [
 						>
 							<!-- Portada visual: en escritorio ocupa el fondo completo y en móvil funciona como cabecera -->
 							<div class="service-media relative h-48 w-full overflow-hidden">
-								<img
+								<Image
 									src={servicio.imagen}
+									width={1280} widths={[480, 800, 1280]} format="webp" quality={80}
+									sizes="(min-width: 1024px) 64vw, (min-width: 768px) 32vw, 100vw"
 									alt={servicio.altImagen}
 									loading="lazy"
 									class="w-full h-full object-cover"
@@ -234,7 +241,7 @@ const servicios = [
 	}
 
 	/* Acordeón horizontal continuo guiado por scroll solo en escritorio con soporte real */
-	@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+	@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) {
 			/* El acordeón recorre 260vh. Cada ancla cae en el tramo abierto de su panel. */
 			.panel-anchor { position: absolute; width: 1px; height: 1px; }
@@ -329,10 +336,11 @@ const servicios = [
 				bottom: 0;
 				width: 56%;
 				min-width: 20rem;
-				justify-content: center;
+				justify-content: safe center;
+				overflow-y: auto;
 				border-left: 1px solid var(--border-subtle);
 				background-color: var(--surface-warm-soft);
-				padding: 1.75rem 2rem;
+				padding: 1.25rem clamp(1rem, 2vw, 2rem);
 				opacity: 0;
 				transform: translateX(18px);
 			}

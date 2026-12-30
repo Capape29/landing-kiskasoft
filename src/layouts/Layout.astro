@@ -4,12 +4,17 @@ import '../styles/global.css';
 interface Props {
 	title?: string;
 	description?: string;
+	noindex?: boolean;
 }
 
 const {
-	title = 'Kiskasoft | De la idea a la solución — Software, automatización e IoT',
+	title = 'Kiskasoft | Desarrollo de software, automatización e IoT',
+	noindex = false,
 	description = 'Empresa de ingeniería de software en Bucaramanga, Santander, Colombia. Diseñamos software a la medida, automatización de procesos y soluciones IoT para empresas y emprendedores.',
 } = Astro.props;
+const base = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, base);
+const imagen = new URL('/images/kiskasoft-social.png', base);
 ---
 
 <!doctype html>
@@ -29,7 +34,8 @@ const {
 			rel="stylesheet"
 		/>
 
-		<title>Kiskasoft</title>
+		<title>{title}</title>
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#00002B" />
 
@@ -38,6 +44,15 @@ const {
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="es_CO" />
+		<meta property="og:site_name" content="Kiskasoft" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={imagen} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Kiskasoft · Software a la medida, automatización e IoT" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={imagen} />
+		<slot name="head" />
 	</head>
 	<body>
 		<slot />
