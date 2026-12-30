@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "functions": {
+    "api/contacto.js": { "includeFiles": "src/isotipo-correo.png" }
+  },
   "headers": [
     {
       "source": "/(.*)",
