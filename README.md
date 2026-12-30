@@ -73,3 +73,9 @@ El servidor fija el destinatario y usa el correo del visitante como dirección d
 Por defecto, `CONTACT_CONFIRMATION_ENABLED=false` mantiene únicamente la notificación al equipo. Cuando Resend haya verificado el dominio y esté configurado el destinatario `contacto@kiskasoft.com`, cambia la variable a `true` en Vercel y vuelve a desplegar. El remitente de prueba de Resend no permite activar esta función.
 
 La confirmación se solicita después de que Resend acepte la notificación al equipo. Ambos correos comparten la referencia. Si falla el segundo envío, el formulario conserva la referencia y avisa al visitante. Para desactivar las confirmaciones, vuelve a establecer la variable en `false` y despliega de nuevo.
+
+### Modo temporal de pruebas en la URL pública
+
+Solo para pruebas con datos ficticios. Si se definen ambas variables sensibles `CONTACT_TEST_API_KEY` y `CONTACT_TEST_TO_EMAIL`, se utiliza el remitente de pruebas de Resend y la cuenta asociada como único destinatario. El formulario muestra un aviso y exige aceptarlo. No envía confirmaciones al visitante.
+
+Para salir de este modo, elimina las dos variables de prueba de Production y vuelve a desplegar. Sin una clave corporativa configurada, el formulario vuelve al borrador de correo.

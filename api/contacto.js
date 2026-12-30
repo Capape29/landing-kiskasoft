@@ -25,12 +25,15 @@ function excedeLimite(ip) {
 }
 
 export async function contacto(request, env, enviar = fetch) {
-	const { RESEND_API_KEY: clave, CONTACT_FROM_EMAIL: desde, CONTACT_TO_EMAIL: para } = env;
+	const prueba = Boolean(env.CONTACT_TEST_TO_EMAIL && env.CONTACT_TEST_API_KEY);
+	const clave = prueba ? env.CONTACT_TEST_API_KEY : env.RESEND_API_KEY;
+	const desde = prueba ? 'onboarding@resend.dev' : env.CONTACT_FROM_EMAIL;
+	const para = prueba ? env.CONTACT_TEST_TO_EMAIL : env.CONTACT_TO_EMAIL;
 	const produccion = env.VERCEL_ENV === 'production' || env.VERCEL_TARGET_ENV === 'production';
 	const habilitado = Boolean(clave && desde && para && email.test(desde) && email.test(para)
-		&& (!produccion || (para === 'contacto@kiskasoft.com' && !desde.toLowerCase().endsWith('@resend.dev'))));
+		&& (prueba || !produccion || (para === 'contacto@kiskasoft.com' && !desde.toLowerCase().endsWith('@resend.dev'))));
 
-	if (request.method === 'GET') return respuesta(200, { habilitado, plantilla: 'contacto-v2' });
+	if (request.method === 'GET') return respuesta(200, { habilitado, prueba, plantilla: 'contacto-v2' });
 	if (request.method !== 'POST') return respuesta(405);
 	if (!habilitado) return respuesta(503);
 	if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') return respuesta(415);
@@ -48,6 +51,7 @@ export async function contacto(request, env, enviar = fetch) {
 	}
 
 	if (!datos || datos.sitio || datos['autorizacion-datos'] !== 'on') return respuesta(400);
+	if (prueba !== (datos.prueba === 'on')) return respuesta(400);
 	const { nombre, organizacion = '', correo, mensaje } = datos;
 	if (![nombre, organizacion, correo, mensaje].every(v => typeof v === 'string')
 		|| !nombre.trim() || nombre.length > 100 || organizacion.length > 100
@@ -77,7 +81,7 @@ export async function contacto(request, env, enviar = fetch) {
 		await enviarCorreo({
 			to: [para],
 			reply_to: correo,
-			subject: 'Nueva solicitud de proyecto #' + referencia + ' | Kiskasoft',
+			subject: (prueba ? '[Prueba] ' : '') + 'Nueva solicitud de proyecto #' + referencia + ' | Kiskasoft',
 			...plantilla,
 		}, 10000);
 	} catch {

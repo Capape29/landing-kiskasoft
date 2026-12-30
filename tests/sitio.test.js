@@ -7,6 +7,14 @@ const inicio = leer('index.html');
 const error = leer('404.html');
 const dominio = 'https://kiskasoft.com/';
 
+test('la animación de metodología conserva su línea de tiempo en el CSS publicado', () => {
+	const css = [...inicio.matchAll(/href="\/(\_astro\/[^"]+\.css)"/g)]
+		.map(([, archivo]) => leer(archivo)).join('\n');
+	const regla = css.split('}').find(bloque => /animation-name:\s*grow-line\b/.test(bloque));
+	assert.ok(regla, 'Falta la animación grow-line en el CSS compilado');
+	assert.match(regla, /animation-timeline:\s*view\(\)/);
+});
+
 test('las dos páginas tienen idioma, título y un solo encabezado principal', () => {
 	for (const html of [inicio, error]) {
 		assert.match(html, /<html lang="es"/);

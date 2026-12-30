@@ -125,7 +125,10 @@ const pasos = [
 			}
 
 			li:not(:last-child)::after {
-				animation: grow-line linear both;
+				/* Mantener view() fuera de la abreviatura animation al minificar. */
+				animation-name: grow-line;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
 				animation-timeline: view();
 				animation-range: cover 15% cover 55%;
 			}

@@ -140,3 +140,24 @@ test('un fallo interno detiene el envío y un fallo de confirmación conserva la
 	assert.equal(parcial.salida.confirmacion, false);
 	assert.ok(parcial.salida.referencia);
 });
+
+test('modo temporal en producción con aviso, destinatario fijo y sin confirmaciones', async () => {
+	const config = { ...corporativo, CONTACT_TEST_API_KEY: 'simulada', CONTACT_TEST_TO_EMAIL: env.CONTACT_TO_EMAIL };
+	const estado = await (await contacto(new Request(url), config, ok)).json();
+	assert.equal(estado.prueba, true);
+	assert.ok(!JSON.stringify(estado).includes(env.CONTACT_TO_EMAIL));
+	assert.equal((await contacto(post(), config, ok)).status, 400);
+	const envios = [];
+	const solicitud = post({ prueba: 'on', to: 'otro@example.org' });
+	solicitud.headers.set('x-forwarded-for', '192.0.2.90');
+	const resultado = await contacto(solicitud, config, async (_, opciones) => {
+		envios.push(JSON.parse(opciones.body));
+		return ok();
+	});
+	assert.equal(resultado.status, 200);
+	assert.equal(envios.length, 1);
+	assert.deepEqual(envios[0].to, [env.CONTACT_TO_EMAIL]);
+	assert.match(envios[0].from, /onboarding@resend.dev/);
+	assert.match(envios[0].subject, /Prueba/);
+	assert.equal((await contacto(post({ prueba: 'on' }), corporativo, ok)).status, 400);
+});
